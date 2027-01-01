@@ -13,6 +13,14 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      - name: Unpack project zip
+        run: |
+          ZIP=$(find . -name "VesperLauncher*.zip" | head -n 1)
+          echo "Found ZIP: $ZIP"
+          unzip -o "$ZIP" -d /tmp/vesper_unpack
+          cp -r /tmp/vesper_unpack/VesperLauncher/. .
+          rm -rf /tmp/vesper_unpack
+
       - name: Set up JDK 17
         uses: actions/setup-java@v4
         with:
